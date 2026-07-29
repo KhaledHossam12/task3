@@ -1,268 +1,580 @@
-﻿List<int> nums = new List<int>();
-bool f = true;
-do
+﻿using SchoolStudentManager;
+
+namespace SchoolStudentManager
 {
-    Console.WriteLine("P:print the list");
-    Console.WriteLine("A:add number");
-    Console.WriteLine("M:find the mean of the numbers");
-    Console.WriteLine("L:find the maximum number");
-    Console.WriteLine("S:find the minimum number");
-    Console.WriteLine("F:find the index of the number");
-    Console.WriteLine("C:clear the list");
-    Console.WriteLine("W:swap two numbers");
-    Console.WriteLine("R:reverse the list");
-    Console.WriteLine("O:sort the list");
-    Console.WriteLine("V:remove the number");
-    Console.WriteLine("Q:finish the program");
-    char a = Convert.ToChar(Console.ReadLine());
-
-    if (a == 'P')
+    class Program
     {
-        if (nums.Count == 0)
+        static void Main(string[] args)
         {
-            Console.WriteLine("the list is empty");
-        }
-        else
-        {
-            Console.WriteLine("The list:");
-            for (int i = 0; i < nums.Count; i++)
-            {
-                Console.WriteLine(nums[i]);
-            }
+            StudentManager manager = new StudentManager();//class has all the methods 
+            manager.Menu();
         }
     }
-    else if (a == 'A')
+    // Student Class
+    public class Student
     {
-        int s = Convert.ToInt32(Console.ReadLine());
-        bool d = true;
-        for(int i = 0; i < nums.Count; i++)
-        {
-            if (s == nums[i])
-            {
-                d = false;
-            }
-        }
-        if (d)
-        {
-            nums.Add(s);
-            Console.WriteLine($"the number {s} is added");
-        }
-        else
-        {
-            Console.WriteLine("The value already exists in the list");
-        }
-     
-    }
-    else if (a == 'M')
-    {
-        if (nums.Count == 0)
-        {
-            Console.WriteLine("the list is empty");
-        }
-        else
-        {
-            double sum = 0;
+        public int StudentId;
+        public string Name;
+        public int Age;
+        public List<Course> Courses;
 
-            for (int i = 0; i < nums.Count; i++)
-            {
-                sum += nums[i];
-            }
-
-            double mean = sum / nums.Count;
-            Console.WriteLine($"the mean of the numbers in the list is {mean}");
-        }
-    }
-    else if (a == 'L')
-    {
-        if (nums.Count == 0)
+        public Student(int studentId, string name, int age)
         {
-            Console.WriteLine("the list is empty");
+            StudentId = studentId;
+            Name = name;
+            Age = age;
+            Courses = new List<Course>();
         }
-        else
+        public bool Enroll(Course course)
         {
-            int n = nums[0];
-
-            for (int i = 0; i < nums.Count; i++)
+            foreach (Course c in Courses)
             {
-                if (nums[i] > n)
+                if (c.CourseId == course.CourseId)
                 {
-                    n = nums[i];
+                    return false;
                 }
             }
 
-            Console.WriteLine($"the maximum number in the list is {n}");
+            Courses.Add(course);
+            return true;
+        }
+        public string PrintDetails()
+        {
+            string text = $"StudentId is :{StudentId}\n Name is :{Name}\n Age is :{Age}";
+            return text;
         }
     }
-    else if (a == 'S')
-    {
-        if (nums.Count == 0)
-        {
-            Console.WriteLine("the list is empty");
-        }
-        else
-        {
-            int m = nums[0];
 
-            for (int i = 0; i < nums.Count; i++)
+    // Instructor Class  
+    public class Instructor
+    {
+        public int InstructorId;
+        public string Name;
+        public string Specialization;
+
+        public Instructor(int instructorId, string name, string specialization)
+        {
+            InstructorId = instructorId;
+            Name = name;
+            Specialization = specialization;
+        }
+        public string PrintDetails()
+        {
+            string text = $"InstructorId is :{InstructorId}\n Name is :{Name}\n Specialization is :{Specialization}";
+            return text;
+        }
+    }
+
+    // Course Class  
+    public class Course
+    {
+        public int CourseId;
+        public string Title;
+        public Instructor Instructor;
+
+        public Course(int courseId, string title, Instructor instructor)
+        {
+            CourseId = courseId;
+            Title = title;
+            Instructor = instructor;
+        }
+        public string PrintDetails()
+        {
+            string text = $"coureid is :{CourseId}\n title is :{Title}\n instructor is :{Instructor.Name}";
+            return text;
+        }
+    }
+
+    // StudentManager Class  
+    public class StudentManager
+    {
+        public void Menu() {
+            int Selection;
+
+            do
             {
-                if (nums[i] < m)
+                Console.WriteLine("1. Add Student");
+                Console.WriteLine("2. Add Instructor");
+                Console.WriteLine("3. Add Course");
+                Console.WriteLine("4. Enroll Student in Course");
+                Console.WriteLine("5. Show All Students");
+                Console.WriteLine("6. Show All Courses");
+                Console.WriteLine("7. Show All Instructors");
+                Console.WriteLine("8. Find the student by id or name");
+                Console.WriteLine("9. Fine the course by id or name");
+                Console.WriteLine("10. Check if the student enrolled in specific course");// Bonus
+                Console.WriteLine("11. Return the instructor name by course name");// Bonus
+                Console.WriteLine("12. delete student");
+                Console.WriteLine("13. Update student information");
+                Console.WriteLine("14. Exit");
+                Selection = Convert.ToInt32(Console.ReadLine());
+                switch (Selection)
                 {
-                    m = nums[i];
+                    case 1:
+                        Console.WriteLine("enter the studentId");
+                        int id = Convert.ToInt32(Console.ReadLine());
+                        Console.WriteLine("enter the studentage");
+                        int age = Convert.ToInt32(Console.ReadLine());
+                        Console.WriteLine("enter the studentname");
+                        string name = Console.ReadLine();
+
+                        bool f = true;
+                        foreach (Student student3 in Students)
+                        {
+                            if (id == student3.StudentId)
+                            {
+                                f = false;
+                            }
+                        }
+                        if (f)
+                        {
+                            Student student3 = new Student(id, name, age);
+                            AddStudent(student3);
+                            Console.WriteLine("Added successfully");
+                        }
+                        else
+                        {
+                            Console.WriteLine("already existed");
+                        }
+                        break;
+                    case 2:
+                        Console.WriteLine("enter the instructorId");
+                        int id1 = Convert.ToInt32(Console.ReadLine());
+                        Console.WriteLine("enter the instructorspecialization");
+                        string specialization1 = Console.ReadLine();
+                        Console.WriteLine("enter the instructorname");
+                        string name1 = Console.ReadLine();
+                        bool f1 = true;
+                        foreach (Instructor instructor in Instructors)
+                        {
+                            if (id1 == instructor.InstructorId)
+                            {
+                                f1 = false;
+                            }
+                        }
+                        if (f1)
+                        {
+                            Instructor instructor = new Instructor(id1, name1, specialization1);
+                            AddInstructor(instructor);
+                            Console.WriteLine("Added successfully");
+                        }
+                        else
+                        {
+                            Console.WriteLine("already existed");
+                        }
+                        break;
+                    case 3: 
+
+                        Console.WriteLine("Enter Course ID:");
+                        int id2 = Convert.ToInt32(Console.ReadLine());
+
+                        Console.WriteLine("Enter Course Title:");
+                        string title = Console.ReadLine();
+
+                        Console.WriteLine("Enter Instructor ID:");
+                        int id3 = Convert.ToInt32(Console.ReadLine());
+
+
+                        bool courseExists = false;
+
+                        foreach (Course course in Courses)
+                        {
+                            if (course.CourseId == id2)
+                            {
+                                courseExists = true;
+                                break;
+                            }
+                        }
+
+
+                        if (courseExists)
+                        {
+                            Console.WriteLine("Course already exists.");
+                            break;
+                        }
+
+
+                        Instructor instructor1 = null;
+
+
+                        foreach (Instructor instructor in Instructors)
+                        {
+                            if (instructor.InstructorId == id3)
+                            {
+                                instructor1 = instructor;
+                                break;
+                            }
+                        }
+
+
+                        if (instructor1 == null)
+                        {
+                            Console.WriteLine("Instructor not found.");
+                        }
+                        else
+                        {
+                            Course course = new Course(id2, title, instructor1);
+                            AddCourse(course);
+                            Console.WriteLine("Added successfully.");
+                        }
+
+                        break;
+                    case 4:
+                        Console.WriteLine("Enter Student ID:");
+                        int studentId = Convert.ToInt32(Console.ReadLine());
+                        bool k1 = false;
+                       foreach(Student student1 in Students)
+                        {
+                            if (studentId == student1.StudentId)
+                            {
+                                k1 = true;  
+                            }
+                        }
+
+                        Console.WriteLine("Enter Course ID:");
+                        int courseId = Convert.ToInt32(Console.ReadLine());
+
+                        bool k2 = false;
+                        foreach (Course course in Courses)
+                        {
+                            if (courseId == course.CourseId)
+                            {
+                                k2 = true;
+                            }
+                        }
+
+                        if (!k1)
+                        {
+                            Console.WriteLine("Student not found.");
+                        }
+                        else if (!k2)
+                        {
+                            Console.WriteLine("Course not found.");
+                        }
+                        else
+                        {
+                            if (EnrollStudentInCourse(studentId, courseId))
+                            {
+                                Console.WriteLine("Added successfully.");
+                            }
+                            else
+                            {
+                                Console.WriteLine("Student already enrolled in this course.");
+                            }
+                        }
+
+                        break;
+                        /* ai function is good
+                          
+                         case 4:
+
+                        Console.WriteLine("Enter Student ID:");
+                        int studentId = Convert.ToInt32(Console.ReadLine());
+
+
+                        Student student = FindStudent(studentId);
+
+
+                        if (student == null)
+                        {
+                            Console.WriteLine("Student not found.");
+                            break;
+                        }
+
+
+                        Console.WriteLine("Enter Course ID:");
+                        int courseId = Convert.ToInt32(Console.ReadLine());
+
+
+                        Course course = FindCourse(courseId);
+
+
+                        if (course == null)
+                        {
+                            Console.WriteLine("Course not found.");
+                            break;
+                        }
+
+
+                        if (student.Enroll(course))
+                        {
+                            Console.WriteLine("Student enrolled successfully.");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Student already enrolled in this course.");
+                        }
+
+
+                        break;*/
+                    case 5:
+                        if (Students.Count == 0)
+                        {
+                            Console.WriteLine("No students found.");
+                        }
+                        else
+                        {
+                            foreach (Student student22 in Students)
+                            {
+                                Console.WriteLine($"Name: {student22.Name}");
+                                Console.WriteLine($"ID: {student22.StudentId}");
+                                Console.WriteLine($"Age: {student22.Age}");
+                                Console.WriteLine("=======================");
+                            }
+                        }
+                        break;
+                    case 6:
+                        if (Courses.Count == 0)
+                        {
+                            Console.WriteLine("No courses found.");
+                        }
+                        else
+                        {
+                            foreach (Course course in Courses)
+                            {
+                                Console.WriteLine($"Title: {course.Title}");
+                                Console.WriteLine($"ID: {course.CourseId}");
+                                Console.WriteLine($"Instructor: {course.Instructor.Name}");
+                                Console.WriteLine("=======================");
+                            }
+                        }
+                        break;
+                    case 7:
+                        if (Instructors.Count == 0)
+                        {
+                            Console.WriteLine("No instructors found.");
+                        }
+                        else
+                        {
+                            foreach (Instructor instructor in Instructors)
+                            {
+                                Console.WriteLine($"Name: {instructor.Name}");
+                                Console.WriteLine($"ID: {instructor.InstructorId}");
+                                Console.WriteLine($"Specialization: {instructor.Specialization}");
+                                Console.WriteLine("=======================");
+                            }
+                        }
+                        break;
+                    case 8:
+
+                        Console.WriteLine("Enter Student ID or Name:");
+                        string input = Console.ReadLine();
+
+                        bool found = false;
+
+                        foreach (Student stu in Students)
+                        {
+                            if (stu.StudentId.ToString() == input || stu.Name == input)
+                            {
+                                Console.WriteLine(stu.PrintDetails());
+                                found = true;
+                                break;
+                            }
+                        }
+
+                        if (!found)
+                        {
+                            Console.WriteLine("Student not found.");
+                        }
+
+                        break;
+                    case 9:
+
+                        Console.WriteLine("Enter Course ID or Name:");
+                        string input1 = Console.ReadLine();
+
+                        bool found1 = false;
+
+                        foreach (Course course in Courses)
+                        {
+                            if (course.CourseId.ToString() == input1 || course.Title == input1)
+                            {
+                                Console.WriteLine(course.PrintDetails());
+                                found1 = true;
+                                break;
+                            }
+                        }
+
+                        if (!found1)
+                        {
+                            Console.WriteLine("Course not found.");
+                        }
+
+                        break;
+                    case 10:
+                        Console.WriteLine("enter the courseid");
+                        int Coid= Convert.ToInt32(Console.ReadLine());
+                        Console.WriteLine("enter the studentid");
+                        int stid= Convert.ToInt32(Console.ReadLine());
+                        Student student = FindStudent(stid);
+                        if (student == null)
+                        {
+                            Console.WriteLine("Student not found.");
+                            break;
+                        }
+                        bool enrolled= false;
+                        foreach(Course course in student.Courses)
+                        {
+                            if (course.CourseId == Coid)
+                            {
+                                enrolled = true;
+                                break;
+                            }
+                        }
+                        if (enrolled)
+                        {
+                            Console.WriteLine("This student is enrolled in this course.");
+                        }
+                        else
+                        {
+                            Console.WriteLine("This student is not enrolled in this course.");
+                        }
+
+
+                        break;
+                    case 11:
+                        Console.WriteLine("enter the coursename");
+                        string cooname= Console.ReadLine();
+                        string s = null;
+                        bool b= false;
+                        foreach(Course course in Courses)
+                        {
+                            if(cooname == course.Title)
+                            {
+                                s=course.Instructor.Name;
+                                b=true; 
+                                break;
+                            }
+                        }
+                        if (b)
+                        {
+                            Console.WriteLine($"the instructor name is {s}");
+                        }
+                        else
+                        {
+                            Console.WriteLine("not found");
+                        }
+
+                            break;
+                    case 12:
+                        Console.WriteLine("enter the studentid");
+                        int stuid1 = Convert.ToInt32(Console.ReadLine());
+                        Student stude1 = FindStudent(stuid1);
+                        if (stude1 == null)
+                        {
+                            Console.WriteLine("student not found");
+                        }
+                        else
+                        {
+                            stude1.Courses.Clear();
+                            Students.Remove(stude1);
+                            Console.WriteLine("removed succeded");
+                        }
+
+                            break;
+                    case 13:
+                        Console.WriteLine("enter the studentid");
+                        int stuid=Convert.ToInt32 (Console.ReadLine());
+                        Student stude= FindStudent(stuid);
+                        if (stude == null)
+                        {
+                            Console.WriteLine("student not found");
+                        }
+                        else
+                        {
+                            Console.WriteLine("enter new name");
+                            string newName=Console.ReadLine();
+                            stude.Name = newName;
+
+                            Console.WriteLine("enter new age");
+                            int newAge=Convert.ToInt32 (Console.ReadLine());
+                            stude.Age = newAge;
+
+                            Console.WriteLine("Updated successfully.");
+                        }
+                            break;
+
+                    case 14:
+                        Console.WriteLine("end of the program");
+
+                        break;
+
+
+                }
+            } while (Selection != 14);
+        }  
+        public List<Student> Students;
+        public List<Course> Courses;
+        public List<Instructor> Instructors;
+
+        public StudentManager()
+        {
+            Students = new List<Student>();
+            Courses = new List<Course>();
+            Instructors = new List<Instructor>();
+        }
+        public bool AddStudent(Student student)
+        {
+            Students.Add(student);
+            return true;
+        }
+        public bool AddCourse(Course course)
+        {
+            Courses.Add(course);
+            return true;
+        }
+        public bool AddInstructor(Instructor instructor)
+        {
+            Instructors.Add(instructor);
+            return true;
+        }
+        public Student? FindStudent(int studentId)
+        {
+            foreach (Student student in Students)
+            {
+                if (student.StudentId == studentId)
+                {
+                    return student;
+                }
+
+            }
+            return null;
+
+        }
+        public Course? FindCourse(int courseId)
+        {
+            foreach (Course course in Courses)
+            {
+                if (course.CourseId == courseId)
+                {
+                    return course;
+                }
+
+            }
+            return null;
+        }
+        public Instructor? FindInstructor(int instructorId)
+        {
+            foreach (Instructor instructor in Instructors)
+            {
+                if (instructor.InstructorId == instructorId)
+                {
+                    return instructor;
                 }
             }
+            return null;
+        }
+        public bool EnrollStudentInCourse(int studentId, int courseId)
+        {
+            Student student = FindStudent(studentId);
+            Course course = FindCourse(courseId);
+            if (student == null || course == null)
+            {
+                return false;
+            }
+            return student.Enroll(course);
 
-            Console.WriteLine($"the minimum number in the list is {m}");
+
         }
     }
-    else if (a == 'F')
-    {
-        if (nums.Count == 0)
-        {
-            Console.WriteLine("the list is empty");
-        }
-        else
-        {
-            int index = 0;
-            bool k = false;
-            int v = Convert.ToInt32(Console.ReadLine());
-
-            for (int i = 0; i < nums.Count; i++)
-            {
-                if (nums[i] == v)
-                {
-                    k = true;
-                    index = i;
-                    break;
-                }
-            }
-
-            if (k)
-            {
-                Console.WriteLine($"the value found at the index {index}");
-            }
-            else
-            {
-                Console.WriteLine("the value is not found at the list");
-            }
-        }
-    }
-    else if (a == 'C')
-    {
-        if (nums.Count == 0)
-        {
-            Console.WriteLine("the list is empty");
-        }
-        else
-        {
-            nums.Clear();
-            Console.WriteLine("the list is cleared successfully");
-        }
-    } 
-    else if(a == 'W')
-    {
-        if (nums.Count == 0)
-        {
-            Console.WriteLine("the list is empty");
-        }
-        else
-        {
-            int index1 = Convert.ToInt32(Console.ReadLine());
-            int index2 = Convert.ToInt32(Console.ReadLine());
-            if (index1 < nums.Count && index1 >= 0 && index2 >= 0 && index2 < nums.Count)
-            {
-                int temp=nums[index1];//temp=5
-                nums[index1] = nums[index2];//index1=6
-                nums[index2] = temp;//index2=5
-                Console.WriteLine("swapped successfully");
-            }
-            else
-            {
-                Console.WriteLine("invalid indexes");
-            }
-        }
-
-    }
-    else if (a=='R')
-    {
-        if (nums.Count == 0)
-        {
-            Console.WriteLine("the list is empty");
-        }
-        else
-        {
-            nums.Reverse();
-            for(int i=0; i<nums.Count; i++)
-            {
-                Console.WriteLine(nums[i]);
-            }
-            Console.WriteLine("Reversed successfully");
-        }
-
-    }
-    else if (a=='O')
-    {
-        if (nums.Count == 0)
-        {
-            Console.WriteLine("the list is empty");
-        }
-        else
-        {
-            int temp;
-            int j;
-            int i;
-            for (i = 1; i < nums.Count(); i++)
-            {
-                temp=nums[i];
-                j = i - 1;
-                while (j >= 0 && temp < nums[j])
-                {
-                    nums[j + 1] = nums[j];
-                    j--;
-                }
-                nums[j + 1] = temp;
-
-            }
-            Console.WriteLine("the list is sorted");
-        }
-
-    }
-    else if (a=='V')
-    {
-        if (nums.Count == 0)
-        {
-            Console.WriteLine("the list is empty");
-        }
-        else
-        {
-            int value=Convert.ToInt32(Console.ReadLine());
-            bool n = false;
-            for(int i = 0; i < nums.Count; i++)
-            {
-                if (value == nums[i])
-                {
-                    n = true;
-                }
-            }
-            if (n)
-            {
-                nums.Remove(value);
-                Console.WriteLine($"{value} is removed");
-
-            }else
-            {
-                Console.Write("this value does not existed in the list");
-            }
-        }
-    }
-    else if (a == 'Q')
-    {
-        Console.WriteLine("The program has finished");
-        f = false;
-        break;
-    }
-    else
-    {
-        Console.WriteLine("Invalid input");
-    }
-} while (f);
-
+}
